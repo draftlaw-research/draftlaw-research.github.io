@@ -1,24 +1,30 @@
 ---
-title: "Provisional Protection, Provisional Recognition? Plausibility and sovereignty in Argentina v. United Kingdom (ITLOS Case No. 37)"
-summary: "This law opinion examines the provisional measures proceedings in Argentina v United Kingdom concerning the Sea Lion oil field near the Falkland Islands. It analyses the plausibility threshold under UNCLOS, the distinction between protecting maritime rights and determining territorial title, and the competing arguments on jurisdiction, urgency, and irreparable harm."
+title: >-
+  Provisional Protection, Provisional Recognition? Plausibility and sovereignty
+  in Argentina v. United Kingdom (ITLOS Case No. 37)
+summary: >-
+  This law opinion examines the provisional measures proceedings in Argentina v
+  United Kingdom concerning the Sea Lion oil field near the Falkland Islands. It
+  analyses the plausibility threshold under UNCLOS, the distinction between
+  protecting maritime rights and determining territorial title, and the
+  competing arguments on jurisdiction, urgency, and irreparable harm.
 authors:
-  - "src/content/authors/md-zayed-bin-khalid-tonmoy.md"
-topic: "src/content/topics/maritime-law.md"
-kind: "Opinion"
+  - src/content/authors/md-zayed-bin-khalid-tonmoy.md
+topic: src/content/topics/maritime-law.md
+kind: Opinion
 date: 2026-12-01
-cover: "/src/assets/covers/editorial-3b1a54a6-ee18-45dc-a6dd-8fa68b2a59e2.webp"
+cover: /src/assets/covers/hero-buckskin-desktop-compressed-scaled.jpg
 coverAlt: ""
 coverCredit: ""
 featured: true
 keywords:
-  - "Law of the Sea"
-  - "ITLOS"
-  - "provisional measures"
-  - "territorial sovereignty"
-  - "UNCLOS"
+  - Law of the Sea
+  - ITLOS
+  - provisional measures
+  - territorial sovereignty
+  - UNCLOS
 peerReviewed: true
 ---
-
 > *Pre-judgment of the ITLOS Order. The arguments of the Parties are set out below. This is not the finding of the Tribunal. References are to the uncorrected verbatim transcripts of the hearing of 10-11 November (*[*Records 1*](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_1_E_checked.pdf)*,* [*2*](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_2_E_checked.pdf)*,* [*3*](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_3_E_checked.pdf) *and* [*4*](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_4_E_checked.pdf)*).*
 
 On Saturday, 28 November 2026, at midday, ITLOS is expected to announce its decision on the suspension of Argentina’s Sea Lion oil field development situated north of the Falkland Islands/ Islas Malvinas ([Record 4, p. 24](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_4_E_checked.pdf)). It is agreed by both parties that Part XV of UNCLOS cannot entertain any jurisdiction to deal with the issue of territorial sovereignty as argued by Argentina ([Record 3, p. 19](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_3_E_checked.pdf)) and the same is admitted by the UK ([Record 4, p. 1](https://www.itlos.org/fileadmin/itlos/documents/cases/37/PV/ITLOS_PV26_C37_4_E_checked.pdf)). Both countries thus charge each other for bringing an issue of sovereignty into this case.
