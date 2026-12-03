@@ -1,25 +1,28 @@
 ---
 title: "Climate Change Obligations: From Soft Law to True Accountability"
-summary: "Drawing on the ICJ’s 2025 climate Advisory Opinion and examples of climate-related disasters, this article highlights the gap between States’ legal obligations and meaningful climate accountability, arguing that emergency aid cannot replace climate justice."
+summary: >-
+  Drawing on the ICJ’s 2025 climate Advisory Opinion and examples of
+  climate-related disasters, this article highlights the gap between States’
+  legal obligations and meaningful climate accountability, arguing that
+  emergency aid cannot replace climate justice.
 authors:
-  - "src/content/authors/radha-jha.md"
-topic: "src/content/topics/environmental-law.md"
-kind: "Article"
+  - src/content/authors/radha-jha.md
+topic: src/content/topics/environmental-law.md
+kind: Article
 date: 2026-12-03
-cover: "/src/assets/covers/editorial-4995002f-2624-44d0-81c9-f391124b1eec.webp"
+cover: /src/assets/covers/gettyimages-2293487411-20261106181222326.jpg
 coverAlt: ""
 coverCredit: ""
 featured: true
 keywords:
-  - "ICJ advisory opinion"
-  - "state responsibility"
-  - "climate accountability"
-  - "loss and damage"
-  - "human rights"
-  - "climate justice"
+  - ICJ advisory opinion
+  - state responsibility
+  - climate accountability
+  - loss and damage
+  - human rights
+  - climate justice
 peerReviewed: true
 ---
-
 On July 23, 2025, International Court of Justice (ICJ) delivered its Advisory Opinion titled [Obligations of States in respect of Climate Change](https://www.icj-cij.org/case/187), remarkably addressing general jurisdiction, scientific aspects, obligations, legal consequences, and duties. It established countries' legal duties under international law to protect the climate system, primarily drawing upon the UN Charter, environmental conventions, and other international treaties as applicable law.
 
 The Advisory Opinion asserts the obligations of States in accordance with their agreements and governing legal frameworks. Under the UN Convention on the Law of the Sea [(UNCLOS)](https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf), greenhouse gas emissions are categorized as marine pollution, meaning countries have a legal duty to protect and preserve the oceans. To fulfill this, States must take all necessary steps to prevent, reduce, and control this pollution. They are expected to act with a high standard of care by utilizing the best available science, cooperating internationally, sharing technical information, and conducting environmental impact assessments for activities that could significantly harm marine environments.
