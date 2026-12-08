@@ -1,7 +1,7 @@
 ---
 name: Ebba Lundgren
-position: LL.M. Graduate, International Human Rights Law
-occupation: Founding Executive Board Member
+position: Founding Executive Board Member
+occupation: "LL.M. Graduate, International Human Rights Law "
 affiliation: "Lund University "
 photo: /src/assets/team/whatsapp-image-2026-12-04-at-1-38-34-am.jpeg
 order: 3
