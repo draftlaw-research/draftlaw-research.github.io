@@ -5,6 +5,8 @@ summary: >-
   internationally minded legal publishing.
 date: 2026-12-10
 type: Open call
+deadline: ""
+link: https://forms.gle/JFJPwBz7vLQhMkzt7
 ---
 # **DraftLaw Research | International Opportunities**
 
