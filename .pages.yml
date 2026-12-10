@@ -339,8 +339,10 @@ content:
         options:
           media: false
 
+ 
+  # ------------------------------------------------------------- Announcements
   - name: announcements
-    label: Program announcements
+    label: Announcements
     type: collection
     path: src/content/announcements
     filename: '{primary}.md'
@@ -352,8 +354,13 @@ content:
         sort: date
         order: desc
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
+      - { name: title, label: Announcement title, type: string, required: true }
+      - name: summary
+        label: Card summary (2–3 sentences)
+        type: text
+        required: true
+        options: { maxlength: 500 }
+      - { name: date, label: Announcement date, type: date, required: true }
       - name: type
         label: Type
         type: select
@@ -361,19 +368,26 @@ content:
         options:
           values: [Open call, Update, Result]
       - name: program
-        label: Program (optional)
+        label: Related program (optional)
         type: reference
         options:
           collection: programs
           search: title
           label: '{primary}'
-      - { name: deadline, label: Deadline (for open calls), type: date, default: '' }
-      - { name: link, label: Link to apply or read more (optional), type: string }
+      - { name: deadline, label: Application deadline (optional), type: date, default: '' }
+      - { name: link, label: External application or information link (optional), type: string }
+      - name: cover
+        label: Cover image (optional, recommended 1200 x 630)
+        type: image
+        options: { path: src/assets/covers }
+      - { name: coverAlt, label: Cover image description, type: string }
+      - { name: coverCredit, label: Image credit (optional), type: string }
       - name: body
-        label: Announcement text (2 or 3 sentences)
+        label: Full announcement
         type: rich-text
         options:
-          media: false
+          path: src/assets/images
+
 
   # ------------------------------------------------------------------- Pages
   - name: submit
