@@ -119,48 +119,6 @@ const studentCollaborators = defineCollection({
   }),
 });
 
-
-// Advisors, displayed separately from the main team
-// and student collaborators.
-const advisors = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/advisors' }),
-  schema: z.object({
-    name: z.string(),
-    position: z.string(),
-    occupation: optText,
-    affiliation: optText,
-    photo: optText,
-    order: optNumber,
-    linkedin: optUrl,
-    facebook: optUrl,
-    instagram: optUrl,
-    website: optUrl,
-  }),
-});
-
-
-// Country Ambassadors, displayed on the About page
-// and given individual profile pages.
-const countryAmbassadors = defineCollection({
-  loader: glob({
-    pattern: '*.md',
-    base: './src/content/country-ambassadors',
-  }),
-  schema: z.object({
-    name: z.string(),
-    country: z.string(),
-    occupation: optText,
-    affiliation: optText,
-    photo: optText,
-    order: optNumber,
-    linkedin: optUrl,
-    facebook: optUrl,
-    instagram: optUrl,
-    website: optUrl,
-  }),
-});
-
-
 // A programme DraftLaw Research runs. The text below the top lines is the full description.
 const programs = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/programs' }),
@@ -172,16 +130,20 @@ const programs = defineCollection({
   }),
 });
 
-// Announcements inside Programs: open calls, updates, results.
+// Announcements inside Programs: each announcement has its own full page.
 const announcements = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/announcements' }),
   schema: z.object({
     title: z.string(),
+    summary: z.string().max(500), // short text shown on announcement cards
     date: z.coerce.date(),
     type: z.enum(['Open call', 'Update', 'Result']).default('Update'),
     program: optText, // file name of the programme it belongs to (optional)
     deadline: optDate, // for open calls
-    link: optUrl, // where to apply or read more (optional)
+    link: optUrl, // external application or information link (optional)
+    cover: optText, // optional cover image, e.g. /src/assets/covers/announcement.jpg
+    coverAlt: z.preprocess(blank, z.string().default('')),
+    coverCredit: optText,
   }),
 });
 
@@ -212,17 +174,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = {
-  topics,
-  authors,
-  articles,
-  guides,
-  team,
-  studentCollaborators,
-  advisors,
-  countryAmbassadors,
-  programs,
-  announcements,
-  newsletter,
-  pages,
-};
+export const collections = { topics, authors, articles, guides, team, studentCollaborators, programs, announcements, newsletter, pages };
