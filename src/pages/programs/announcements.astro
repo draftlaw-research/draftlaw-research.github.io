@@ -1,40 +1,43 @@
 ---
-import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getAnnouncements, getPrograms, formatDate, isoDate, today } from '../../lib/content';
 
 const announcements = await getAnnouncements();
 const programs = await getPrograms();
-const programName = (id?: string) => programs.find((p) => p.id === id)?.data.title;
-const rendered = await Promise.all(announcements.map(async (a) => ({ a, Content: (await render(a)).Content })));
+const programName = (id?: string) =>
+  programs.find((p) => p.id === id || p.id === id?.split('/').pop()?.replace(/\.md$/, ''))?.data.title;
 const now = +today();
 ---
 
-<Base title="Announcements" description="Open calls and news from DraftLaw Research programs.">
+<Base title="Announcements" description="Open calls, programme updates and news from DraftLaw Research.">
   <div class="wrap">
     <div class="page-title">
       <p class="eyebrow"><a href="/programs/">Programs</a></p>
       <h1>Announcements</h1>
-      <p>Open calls for students and mentors, deadlines and news about our programs.</p>
+      <p>Open calls, programme updates, results and important news from DraftLaw Research.</p>
     </div>
-    <div class="section" style="max-width:var(--measure)">
-      {rendered.length > 0 ? (
-        rendered.map(({ a, Content }) => {
-          const isOpen = a.data.type === 'Open call' && (!a.data.deadline || +a.data.deadline >= now);
-          return (
-            <article class="announce" id={a.id}>
-              <p class="eyebrow">
-                {a.data.type}{isOpen ? ' · open now' : ''}{programName(a.data.program) ? ` · ${programName(a.data.program)}` : ''}
-              </p>
-              <h3>{a.data.title}</h3>
-              <time datetime={isoDate(a.data.date)}>
-                {formatDate(a.data.date)}{a.data.deadline ? ` · Apply by ${formatDate(a.data.deadline)}` : ''}
-              </time>
-              <div class="body"><Content /></div>
-              {a.data.link && <p><a class="more" href={a.data.link} rel="noopener">Apply or read more →</a></p>}
-            </article>
-          );
-        })
+
+    <div class="section" style="max-width:850px">
+      {announcements.length > 0 ? (
+        <div style="display:grid;gap:1.2rem">
+          {announcements.map((a) => {
+            const isOpen = a.data.type === 'Open call' && (!a.data.deadline || +a.data.deadline >= now);
+            return (
+              <a class="program-card announcement-card" href={`/programs/announcements/${a.id}/`}>
+                <p class="eyebrow">
+                  {a.data.type}{isOpen ? ' · Open now' : ''}{programName(a.data.program) ? ` · ${programName(a.data.program)}` : ''}
+                </p>
+                <h3>{a.data.title}</h3>
+                <p class="announcement-summary">{a.data.summary}</p>
+                <p class="announcement-date">
+                  <time datetime={isoDate(a.data.date)}>{formatDate(a.data.date)}</time>
+                  {a.data.deadline ? ` · Deadline: ${formatDate(a.data.deadline)}` : ''}
+                </p>
+                <span class="more">Read full announcement →</span>
+              </a>
+            );
+          })}
+        </div>
       ) : (
         <p class="empty">No announcements yet.</p>
       )}

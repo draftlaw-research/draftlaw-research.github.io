@@ -1,0 +1,68 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getAnnouncements, getPrograms, formatDate, isoDate, today } from '../../../lib/content';
+import { getCover } from '../../../lib/images';
+
+export async function getStaticPaths() {
+  const announcements = await getAnnouncements();
+  return announcements.map((announcement) => ({
+    params: { slug: announcement.id },
+    props: { announcement },
+  }));
+}
+
+const { announcement } = Astro.props;
+const { data } = announcement;
+const { Content } = await render(announcement);
+const programs = await getPrograms();
+const relatedProgram = programs.find(
+  (program) => program.id === data.program || program.id === data.program?.split('/').pop()?.replace(/\.md$/, ''),
+);
+const isOpen = data.type === 'Open call' && (!data.deadline || +data.deadline >= +today());
+const cover = data.cover ? getCover(data.cover) : undefined;
+const coverImage = cover ? await getImage({ src: cover, width: 1400, height: 735, format: 'jpg' }) : undefined;
+---
+
+<Base title={data.title} description={data.summary} image={coverImage ? new URL(coverImage.src, Astro.site).href : undefined} type="article">
+  <article>
+    <header class="article-head">
+      <div class="col">
+        <p class="eyebrow">
+          <a href="/programs/announcements/">Announcements</a>
+          <span class="kind"> · {data.type}</span>
+          {relatedProgram && <span class="kind"> · <a href={`/programs/${relatedProgram.id}/`}>{relatedProgram.data.title}</a></span>}
+        </p>
+        <h1>{data.title}</h1>
+        <p class="standfirst">{data.summary}</p>
+        <div class="meta">
+          <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+          {data.deadline && <span>Deadline: {formatDate(data.deadline)}</span>}
+          {data.type === 'Open call' && <span class="badge">{isOpen ? 'Open for applications' : 'Application period closed'}</span>}
+        </div>
+      </div>
+    </header>
+
+    {coverImage && (
+      <figure class="cover">
+        <Image src={coverImage} alt={data.coverAlt || data.title} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1000px) 936px, 100vw" loading="eager" />
+        {data.coverCredit && <figcaption>{data.coverCredit}</figcaption>}
+      </figure>
+    )}
+
+    <div class="article-body">
+      <div class="prose">
+        <Content />
+      </div>
+      {data.link && (
+        <div class="announcement-action">
+          <a class="btn" href={data.link} target="_blank" rel="noopener noreferrer">
+            {data.type === 'Open call' ? 'Apply now' : 'Visit the related link'}
+          </a>
+        </div>
+      )}
+      <p class="rights">For questions, contact <a href="mailto:draftlawresearch@gmail.com">DraftLaw Research</a>.</p>
+    </div>
+  </article>
+</Base>

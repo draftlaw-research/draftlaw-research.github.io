@@ -1,11 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getPrograms, getAnnouncements, programUrl, formatDate } from '../../lib/content';
-import { render } from 'astro:content';
 
 const programs = await getPrograms();
 const announcements = (await getAnnouncements()).slice(0, 3);
-const rendered = await Promise.all(announcements.map(async (a) => ({ a, Content: (await render(a)).Content })));
 ---
 
 <Base title="Programs" description="The programs DraftLaw Research offers to law students and emerging legal researchers.">
@@ -38,18 +36,20 @@ const rendered = await Promise.all(announcements.map(async (a) => ({ a, Content:
         <h2>Announcements</h2>
         <a class="more" href="/programs/announcements/">All announcements →</a>
       </div>
-      {rendered.length > 0 ? (
-        rendered.map(({ a, Content }) => (
-          <article class="announce">
-            <p class="eyebrow">{a.data.type}</p>
-            <h3>{a.data.title}</h3>
-            <time datetime={a.data.date.toISOString().slice(0, 10)}>
-              {formatDate(a.data.date)}{a.data.deadline ? ` · Apply by ${formatDate(a.data.deadline)}` : ''}
-            </time>
-            <div class="body"><Content /></div>
-            {a.data.link && <p><a class="more" href={a.data.link} rel="noopener">Apply or read more →</a></p>}
-          </article>
-        ))
+      {announcements.length > 0 ? (
+        <div style="display:grid;gap:1.2rem">
+          {announcements.map((a) => (
+            <a class="program-card announcement-card" href={`/programs/announcements/${a.id}/`}>
+              <p class="eyebrow">{a.data.type}</p>
+              <h3>{a.data.title}</h3>
+              <p class="announcement-summary">{a.data.summary}</p>
+              <p class="announcement-date">
+                {formatDate(a.data.date)}{a.data.deadline ? ` · Deadline: ${formatDate(a.data.deadline)}` : ''}
+              </p>
+              <span class="more">Read full announcement →</span>
+            </a>
+          ))}
+        </div>
       ) : (
         <p class="empty">No announcements yet.</p>
       )}
