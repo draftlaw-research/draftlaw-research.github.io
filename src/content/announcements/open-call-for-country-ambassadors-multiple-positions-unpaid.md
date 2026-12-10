@@ -1,7 +1,5 @@
 ---
-title: >-
-  Open Call for Country Ambassadors - Multiple Positions, Voluntary, Unpaid
-  Position
+title: Join Our Country Ambassadors Team
 summary: >-
   DraftLaw Research invites active undergraduate law students to apply for
   voluntary Country Ambassador positions. Selected ambassadors will promote our
