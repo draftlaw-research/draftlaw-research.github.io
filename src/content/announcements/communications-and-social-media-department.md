@@ -1,5 +1,5 @@
 ---
-title: Communications and Social Media Department
+title: Join Our Communications and Social Media Department
 summary: >-
   We are recruiting at least 2 Social Media Managers to manage and strengthen
   DraftLaw Research’s online presence across LinkedIn, Facebook and Instagram.
@@ -8,6 +8,7 @@ summary: >-
   reach.
 date: 2026-12-10
 type: Open call
+deadline: ""
 ---
 # **Position: Social Media Manager**
 
