@@ -1,9 +1,10 @@
 ---
-title: Open Call for Country Ambassadors - Multiple Positions, Voluntary, Unpaid
+title: >-
+  Open Call for Country Ambassadors - Multiple Positions, Voluntary, Unpaid
   Position
 date: 2026-10-14
 type: Open call
-deadline: 2026-11-30
+deadline: 2027-01-31
 link: https://forms.gle/NnfCkEucYVZPyTFw5
 ---
 ## **📢 We’re hiring Country Ambassadors | Draft Law Research | Multiple Positions | Voluntary, Unpaid Position**
