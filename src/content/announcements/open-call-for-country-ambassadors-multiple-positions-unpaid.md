@@ -1,17 +1,17 @@
 ---
-title: >-
-  Open Call for Country Ambassadors - Multiple Positions, Voluntary, Unpaid
+title: Open Call for Country Ambassadors - Multiple Positions, Voluntary, Unpaid
   Position
+summary: "DraftLaw Research invites active undergraduate law students to apply for voluntary Country Ambassador positions. Selected ambassadors will promote our programmes, support student outreach and connect DraftLaw with universities and academic communities in their countries."
 date: 2026-10-14
 type: Open call
-deadline: 2027-01-31
+deadline: 2026-11-30
 link: https://forms.gle/NnfCkEucYVZPyTFw5
 ---
 ## **📢 We’re hiring Country Ambassadors | Draft Law Research | Multiple Positions | Voluntary, Unpaid Position**
 
 Are you an undergraduate law student who wants to build your academic profile while helping grow a global community of legal scholars?
 
-Draft Law Research is looking for 2-3 Country Ambassadors per country to represent our organization and help it grow. They will be responsible for promoting our programs, specifically in the country they are choosing to represent. 
+Draft Law Research is looking for 2-3 Country Ambassadors per country to represent our organization and help it grow. They will be responsible for promoting our programs, specifically in the country they are choosing to represent. 
 
 ### **What you’ll do**
 
@@ -48,4 +48,3 @@ Draft Law Research is looking for 2-3 Country Ambassadors per country to represe
 - Strong communication skills, interest in legal research, and the initiative to lead in your community
 
 ## **[Apply here](https://forms.gle/NnfCkEucYVZPyTFw5)**
-
