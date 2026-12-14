@@ -84,6 +84,22 @@ const guides = defineCollection({
   }),
 });
 
+// Academic advisors, displayed separately on the About page.
+const advisors = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/advisors' }),
+  schema: z.object({
+    name: z.string(),
+    position: z.string(),
+    occupation: optText,
+    affiliation: optText,
+    photo: optText,
+    order: optNumber,
+    linkedin: optUrl,
+    facebook: optUrl,
+    instagram: optUrl,
+    website: optUrl,
+  }),
+});
 
 // Team members, shown on the About page. Same idea as authors.
 const team = defineCollection({
@@ -96,6 +112,23 @@ const team = defineCollection({
     photo: optText, // /src/assets/team/name.jpg
     order: optNumber, // smaller numbers come first
    linkedin: optUrl,
+    facebook: optUrl,
+    instagram: optUrl,
+    website: optUrl,
+  }),
+});
+
+// Country ambassadors, displayed separately on the About page.
+const countryAmbassadors = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/country-ambassadors' }),
+  schema: z.object({
+    name: z.string(),
+    country: z.string(),
+    occupation: optText,
+    affiliation: optText,
+    photo: optText,
+    order: optNumber,
+    linkedin: optUrl,
     facebook: optUrl,
     instagram: optUrl,
     website: optUrl,
@@ -174,4 +207,19 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { topics, authors, articles, guides, team, studentCollaborators, programs, announcements, newsletter, pages };
+
+export const collections = {
+  topics,
+  authors,
+  articles,
+  guides,
+  team,
+  studentCollaborators,
+  advisors,
+  countryAmbassadors,
+  programs,
+  announcements,
+  newsletter,
+  pages,
+};
+
