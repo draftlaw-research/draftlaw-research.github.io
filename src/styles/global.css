@@ -2183,3 +2183,35 @@ details.past summary {
     font-size: .75rem;
   }
 }
+
+/* Keep the About dropdown from changing the mobile header layout */
+@media (max-width: 820px) {
+  .head-tools .nav,
+  .masthead .nav {
+    align-items: start;
+  }
+
+  .nav-dropdown {
+    position: relative;
+    min-width: 0;
+  }
+
+  .nav-parent-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.4rem;
+  }
+
+  .nav-dropdown-menu {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    z-index: 999;
+    width: max-content;
+    min-width: 180px;
+    max-width: min(82vw, 320px);
+    box-sizing: border-box;
+    white-space: normal;
+  }
+}
