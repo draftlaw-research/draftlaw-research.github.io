@@ -1,0 +1,29 @@
+---
+interface Props { eyebrow: string; title: string; description?: string; }
+const { eyebrow, title, description } = Astro.props;
+---
+<section class="people-banner" aria-label={title}>
+  <div class="wrap people-banner-inner">
+    <a class="people-banner-logo" href="/" aria-label="DraftLaw Research home">
+      <!-- Replace /logo.svg with any PNG, JPG or WebP image. -->
+      <img src="/logo.svg" alt="DraftLaw Research logo" />
+    </a>
+    <div class="people-banner-copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+    </div>
+  </div>
+</section>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('[data-directory-search]');
+  if (search) {
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      document.querySelectorAll<HTMLElement>('.directory-card').forEach((card) => {
+        card.hidden = !((card.dataset.search || card.textContent || '').toLocaleLowerCase().includes(query));
+      });
+    });
+  }
+</script>
