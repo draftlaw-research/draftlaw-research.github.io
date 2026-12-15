@@ -14,13 +14,13 @@ export const SITE = {
 
 // Main menu. "match" lists the address prefixes that should highlight the item.
 export const NAV = [
-  { href: '/articles/', label: 'Articles', match: ['/articles/', '/authors/'] },
+  { href: '/articles/', label: 'Articles', match: ['/articles/'] },
   { href: '/topics/', label: 'Topics', match: ['/topics/'] },
   { href: '/guidance/', label: 'Guidelines', match: ['/guidance/'],},
   { href: '/newsletter/', label: 'Newsletter', match: ['/newsletter/'] },
   { href: '/programs/', label: 'Programs', match: ['/programs/'] },
   { href: '/submit/', label: 'Write with us', match: ['/submit/'] },
-  { href: '/about/', label: 'About', match: ['/about/', '/team/'] },
+  { href: '/about/', label: 'About', match: ['/about/', '/team/', '/authors/', '/country-ambassadors/', '/student-collaborators/', '/advisors/', '/contact/'] },
 ];
 
 // Footer: "Explore" shortcuts. Add or remove lines freely.
@@ -33,7 +33,12 @@ export const EXPLORE = [
   { href: '/programs/announcements/', label: 'Announcements' },
   { href: '/submit/', label: 'Write with us' },
   { href: '/about/', label: 'About us' },
-  { href: '/about/#team', label: 'Our team' },
+  { href: '/team/', label: 'Our team' },
+  { href: '/authors/', label: 'Our authors' },
+  { href: '/country-ambassadors/', label: 'Country ambassadors' },
+  { href: '/student-collaborators/', label: 'Student collaborators' },
+  { href: '/advisors/', label: 'Our advisors' },
+  { href: '/contact/', label: 'Contact us' },
   { href: '/search/', label: 'Search' },
 ];
 
