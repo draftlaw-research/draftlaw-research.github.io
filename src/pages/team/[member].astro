@@ -18,9 +18,9 @@ const line = [d.occupation, d.affiliation].filter(Boolean).join(', ');
 <Base title={d.name} description={`${d.name}, ${d.position} at DraftLaw Research.`}>
   <div class="wrap">
     <div class="author-head">
-      <Avatar name={d.name} photo={d.photo} big />
+      <Avatar name={d.name} photo={d.photo} big square />
       <div>
-        <p class="eyebrow"><a href="/about/#team">Our team</a></p>
+        <p class="eyebrow"><a href="/team/">Our team</a></p>
         <h1>{d.name}</h1>
         <p class="role"><strong>{d.position}</strong>, DraftLaw Research</p>
         {line && <p class="role">{line}</p>}
