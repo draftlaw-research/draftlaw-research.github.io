@@ -1648,9 +1648,9 @@ details.past summary {
 .person-card .person-role { color:var(--accent); font-size:.78rem; }
 .person-more { display:inline-block; margin-top:.55rem; color:var(--ink); font-size:.78rem; }
 .about-redesign { padding-block:2.6rem 4rem; }
-.about-intro { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,1.6fr); gap:clamp(2rem,7vw,6rem); align-items:center; padding:1.2rem 0 3rem; border-bottom:1px solid var(--rule); }
-.about-mark { position:relative; display:grid; min-height:220px; place-items:center; overflow:hidden; border:1px solid rgba(182,157,115,.35); background:radial-gradient(circle at 50% 40%,#292117 0,#111 55%,#080808 100%); }
-.about-mark img { width:min(140%,520px); height:auto; object-fit:contain; }
+.about-intro { display:grid; grid-template-columns:minmax(360px, 1.4fr) minmax(0,1.6fr); gap:clamp(2rem,5vw,4rem); align-items:center; padding:1.2rem 0 3rem; border-bottom:1px solid var(--rule); }
+.about-mark { position:relative; display:grid; min-height:440px; place-items:center; overflow:hidden; border:1px solid rgba(182,157,115,.35); background:radial-gradient(circle at 50% 40%,#292117 0,#111 55%,#080808 100%); }
+.about-mark img { width:min(100%,520px); height:auto; object-fit:contain; }
 .about-mark i { position:absolute; inset:18px; border:1px solid rgba(182,157,115,.22); }
 .about-intro .page-text { max-width:unset; padding:0; }
 .about-intro .page-text p:first-child { color:var(--ink); font-size:1.3rem; line-height:1.5; }
@@ -2022,4 +2022,14 @@ details.past summary {
   .person-card.directory-card,
   .directory-person-card .person-more,
   .person-card.directory-card .person-more { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mark {
+    min-height: 300px;
+  }
 }
