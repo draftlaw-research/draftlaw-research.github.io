@@ -2043,30 +2043,49 @@ details.past summary {
 }
 
 
-/* About page image frame: responsive crop matching the supplied references. */
+/* About page image: fill the reference area edge-to-edge, without a frame. */
+.about-redesign .about-intro {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+}
+
 .about-redesign .about-mark {
   box-sizing: border-box;
+  display: block;
   width: 100%;
+  min-width: 0;
   min-height: 0;
   aspect-ratio: 1.515 / 1;
-  display: block;
   overflow: hidden;
-  border: 4px solid #e3262e;
-  background: #000;
+  border: 0 !important;
+  outline: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .about-redesign .about-mark img {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
   object-fit: cover;
   object-position: center;
 }
 
 @media (max-width: 700px) {
+  .about-redesign .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .about-redesign .about-mark {
+    width: 100%;
     aspect-ratio: 1.327 / 1;
-    border-width: 18px;
   }
 }
