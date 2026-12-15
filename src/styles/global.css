@@ -2089,3 +2089,85 @@ details.past summary {
     aspect-ratio: 1.327 / 1;
   }
 }
+
+
+/* ==========================================================================
+   Mobile header: wrap navigation links instead of horizontal scrolling.
+   This overrides the earlier max-width: 820px nowrap navigation rule.
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  .masthead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
+    width: 100%;
+  }
+
+  .brand {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .head-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+    gap: .65rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    gap: .35rem 1rem;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .nav > a,
+  .nav > .nav-dropdown {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
+  .nav .nav-parent-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .nav-dropdown-menu {
+    max-width: min(82vw, 320px);
+  }
+
+  .search-form {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .search-form input,
+  .search-form input:focus {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .masthead {
+    padding-block: .85rem;
+  }
+
+  .nav {
+    column-gap: .85rem;
+    row-gap: .45rem;
+    font-size: .84rem;
+  }
+}
