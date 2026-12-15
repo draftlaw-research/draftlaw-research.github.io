@@ -18,8 +18,13 @@ const isActive = (match: string[]) => match.some((m) => path.startsWith(m));
       <nav class="nav" aria-label="Main">
         {NAV.map((item) => item.label === 'About' ? (
           <div class="nav-dropdown">
-            <a class="nav-parent" href={item.href} aria-current={isActive(item.match) ? 'page' : undefined}>About</a>
-            <div class="nav-dropdown-menu" aria-label="About pages">
+            <div class="nav-parent-row">
+              <a class="nav-parent" href={item.href} aria-current={isActive(item.match) ? 'page' : undefined}>About</a>
+              <button class="nav-toggle" type="button" aria-label="Show About pages" aria-expanded="false" aria-controls="about-nav-menu">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+            <div class="nav-dropdown-menu" id="about-nav-menu" aria-label="About pages">
               <a href="/team/">Our Team</a>
               <a href="/authors/">Our Authors</a>
               <a href="/country-ambassadors/">Our Country Ambassadors</a>
@@ -42,3 +47,32 @@ const isActive = (match: string[]) => match.some((m) => path.startsWith(m));
     </div>
   </div>
 </header>
+
+<script>
+  const dropdown = document.querySelector<HTMLElement>('.nav-dropdown');
+  const toggle = dropdown?.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = dropdown?.querySelector<HTMLElement>('.nav-dropdown-menu');
+  if (dropdown && toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.setAttribute('aria-label', expanded ? 'Show About pages' : 'Hide About pages');
+      dropdown.classList.toggle('is-open', !expanded);
+    });
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target as Node)) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Show About pages');
+        dropdown.classList.remove('is-open');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Show About pages');
+        dropdown.classList.remove('is-open');
+        toggle.focus();
+      }
+    });
+  }
+</script>

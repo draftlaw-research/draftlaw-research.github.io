@@ -18,12 +18,27 @@ const { eyebrow, title, description } = Astro.props;
 
 <script>
   const search = document.querySelector<HTMLInputElement>('[data-directory-search]');
-  if (search) {
+  const grid = document.querySelector<HTMLElement>('.people-grid');
+
+  if (search && grid) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.directory-person-card'));
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'directory-empty';
+    emptyMessage.textContent = 'No matching profiles found.';
+    emptyMessage.hidden = true;
+    emptyMessage.setAttribute('role', 'status');
+    grid.insertAdjacentElement('afterend', emptyMessage);
+
     search.addEventListener('input', () => {
       const query = search.value.trim().toLocaleLowerCase();
-      document.querySelectorAll<HTMLElement>('.directory-card').forEach((card) => {
-        card.hidden = !((card.dataset.search || card.textContent || '').toLocaleLowerCase().includes(query));
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const searchableText = `${card.dataset.search || ''} ${card.textContent || ''}`.toLocaleLowerCase();
+        const matches = searchableText.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
       });
+      emptyMessage.hidden = visibleCount !== 0;
     });
   }
 </script>
