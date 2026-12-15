@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
+import PeopleBanner from '../../components/PeopleBanner.astro';
+import { getAdvisors } from '../../lib/content';
+const members = await getAdvisors();
+---
+<Base title="Our Advisors" description="Meet the advisors of DraftLaw Research.">
+  <PeopleBanner eyebrow="Guidance and experience" title="Our Advisors" description="Meet the scholars and professionals who advise DraftLaw Research." />
+  <div class="wrap directory-page"><div class="directory-intro"><p>Our advisors bring academic insight and experience to the DraftLaw Research community.</p><span>{members.length} {members.length === 1 ? 'advisor' : 'advisors'}</span></div>
+    <div class="directory-search-wrap"><input class="directory-search" type="search" placeholder="Search advisors..." aria-label="Search advisors..." data-directory-search /></div><div class="people-grid">{members.map((m) => <a class="directory-person-card" data-search={`${m.data.name} ${m.data.position || ''} ${m.data.country || ''} ${m.data.occupation || ''} ${m.data.affiliation || ''}`} href={`/advisors/${m.id}/`}><Avatar name={m.data.name} photo={m.data.photo} square /><div class="directory-person-copy"><h2>{m.data.name}</h2><p class="directory-person-role">{m.data.position}</p>{m.data.occupation && <p>{m.data.occupation}</p>}{m.data.affiliation && <p>{m.data.affiliation}</p>}<span class="person-more">View profile</span></div></a>)}</div>
+  </div>
+</Base>
