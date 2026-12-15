@@ -7,11 +7,12 @@ interface Props {
   name: string;
   photo?: string; // path such as /src/assets/authors/name.jpg
   big?: boolean;
+  square?: boolean;
 }
-const { name, photo, big = false } = Astro.props;
+const { name, photo, big = false, square = false } = Astro.props;
 const picture = getPhoto(photo);
 ---
 
-<span class:list={['avatar', big && 'big']} aria-hidden="true">
+<span class:list={['avatar', big && 'big', square && 'square']} aria-hidden="true">
   {picture ? <Image src={picture} alt="" width={big ? 192 : 144} height={big ? 192 : 144} /> : initials(name)}
 </span>

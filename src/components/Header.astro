@@ -16,7 +16,19 @@ const isActive = (match: string[]) => match.some((m) => path.startsWith(m));
     </a>
     <div class="head-tools">
       <nav class="nav" aria-label="Main">
-        {NAV.map((item) => (
+        {NAV.map((item) => item.label === 'About' ? (
+          <div class="nav-dropdown">
+            <a class="nav-parent" href={item.href} aria-current={isActive(item.match) ? 'page' : undefined}>About</a>
+            <div class="nav-dropdown-menu" aria-label="About pages">
+              <a href="/team/">Our Team</a>
+              <a href="/authors/">Our Authors</a>
+              <a href="/country-ambassadors/">Our Country Ambassadors</a>
+              <a href="/student-collaborators/">Our Student Collaborators</a>
+              <a href="/advisors/">Our Advisors</a>
+              <a href="/contact/">Contact Us</a>
+            </div>
+          </div>
+        ) : (
           <a href={item.href} aria-current={isActive(item.match) ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
