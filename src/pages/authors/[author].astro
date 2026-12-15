@@ -23,7 +23,7 @@ const line = [d.role, d.affiliation, d.country].filter(Boolean).join(', ');
 <Base title={d.name} description={`${d.name}${line ? ', ' + line : ''}. Articles on DraftLaw Research.`}>
   <div class="wrap">
     <div class="author-head">
-      <Avatar name={d.name} photo={d.photo} big />
+      <Avatar name={d.name} photo={d.photo} big square />
       <div>
         <p class="eyebrow"><a href="/authors/">Authors</a></p>
         <h1>{d.name}</h1>

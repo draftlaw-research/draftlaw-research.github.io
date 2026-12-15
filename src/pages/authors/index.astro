@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Avatar from '../../components/Avatar.astro';
+import PeopleBanner from '../../components/PeopleBanner.astro';
 import { getArticles, getAuthors, authorUrl } from '../../lib/content';
 
 const articles = await getArticles();
@@ -9,21 +10,20 @@ const countFor = (id: string) => articles.filter((a) => a.authors.some((x) => x.
 ---
 
 <Base title="Authors" description="The students, practitioners and scholars who write for DraftLaw Research.">
-  <div class="wrap">
-    <div class="page-title">
-      <p class="eyebrow">Contributors</p>
-      <h1>Authors</h1>
-      <p>The students, practitioners and scholars who write for DraftLaw Research.</p>
-    </div>
+  <PeopleBanner eyebrow="Ideas and perspectives" title="Our Authors" description="The students, practitioners and scholars who write for DraftLaw Research." />
+  <div class="wrap directory-page">
+    <div class="directory-intro"><p>Discover the contributors whose work forms part of our open legal scholarship platform.</p><span>{authors.length} contributors</span></div>
+    <div class="directory-search-wrap"><input class="directory-search" type="search" placeholder="Search authors..." aria-label="Search authors" data-directory-search /></div>
     <div class="section">
-      <div class="topic-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <div class="people-grid">
         {authors.map((a) => (
-          <a class="author-tile" href={authorUrl(a)}>
-            <Avatar name={a.data.name} photo={a.data.photo} />
-            <div>
-              <strong>{a.data.name}</strong>
-              <span>{[a.data.role, a.data.affiliation].filter(Boolean).join(', ') || 'Contributor'}</span>
-              <span>{countFor(a.id)} {countFor(a.id) === 1 ? 'article' : 'articles'}</span>
+          <a class="directory-person-card" data-search={`${a.data.name} ${a.data.role || ''} ${a.data.affiliation || ''}`} href={authorUrl(a)}>
+            <Avatar name={a.data.name} photo={a.data.photo} square />
+            <div class="directory-person-copy">
+              <h2>{a.data.name}</h2>
+              <p class="directory-person-role">{[a.data.role, a.data.affiliation].filter(Boolean).join(', ') || 'Contributor'}</p>
+              <p>{countFor(a.id)} {countFor(a.id) === 1 ? 'article' : 'articles'}</p>
+              <span class="person-more">View profile ↗</span>
             </div>
           </a>
         ))}
