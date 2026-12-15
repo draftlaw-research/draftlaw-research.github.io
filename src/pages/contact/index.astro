@@ -1,1 +1,35 @@
-
+---
+import Base from '../../layouts/Base.astro';
+import PeopleBanner from '../../components/PeopleBanner.astro';
+import { SITE, SOCIALS } from '../../config';
+---
+<Base title="Contact Us" description="Contact DraftLaw Research.">
+  <PeopleBanner eyebrow="Get in touch" title="Contact Us" description="Good ideas begin with a conversation." />
+  <main class="wrap contact-page">
+    <div class="contact-brand" aria-hidden="true"><img src="/logo.svg" alt="" /></div>
+    <section class="contact-lead">
+      <p class="eyebrow">A global community for legal scholarship</p>
+      <h2>Have a question, an idea, or an opportunity to share?</h2>
+      <p>We would be glad to hear from you. Whether you are a student, researcher, mentor, academic institution, or potential collaborator, DraftLaw Research welcomes conversations that help make legal scholarship more accessible, collaborative, and inclusive.</p>
+    </section>
+    <section class="contact-details">
+      <div class="contact-detail-block">
+        <p class="eyebrow">General enquiries</p>
+        <h3>Start a conversation.</h3>
+        <p>Want to join as a mentor, co-author, or blog contributor? See our <a href="/programs/">programs</a> and <a href="/submit/">submission guidelines</a>, or reach out to us directly.</p>
+        <a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+      <div class="contact-detail-block">
+        <p class="eyebrow">Follow our work</p>
+        <h3>Stay connected.</h3>
+        <p>Follow DraftLaw Research for new publications, research opportunities, calls for papers, and updates from our international community.</p>
+        <ul class="contact-socials">{SOCIALS.filter((s) => s.url).map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul>
+      </div>
+    </section>
+    <section class="contact-closing">
+      <p class="eyebrow">Writing to us about a submission?</p>
+      <p>For article submissions, please use our <a href="/submit/">dedicated submission page</a> so that your work reaches the editorial team through the correct process.</p>
+      <p class="contact-location">{SITE.location}</p>
+    </section>
+  </main>
+</Base>
