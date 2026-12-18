@@ -4,6 +4,7 @@ country: Nepal
 occupation: Undergraduate Student in Law
 affiliation: Kathmandu University School of Law
 photo: /src/assets/country-ambassadors/8cfa4352-a036-43c1-b577-b2d1789a7c22.jpg
+order: 5
 linkedin: https://www.linkedin.com/in/pratyasha-thapa-11024b41b
 instagram: "https://www.instagram.com/praty.asha_/ "
 ---
